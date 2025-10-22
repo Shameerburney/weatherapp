@@ -1,10 +1,21 @@
 import streamlit as st
 import requests
 
-API_KEY = '3d50b594ddf9b871cc8ea27507935690'  # Replace with your API key
+API_KEY = '3d50b594ddf9b871cc8ea27507935690'
 BASE_URL = 'https://api.openweathermap.org/data/2.5/weather'
 
 def get_weather(city):
+    # ✅ Custom city override
+    if city.lower() == "randiabazz":
+        return {
+            'city': "Randiabazz",
+            'temperature': 30,
+            'description': "Sunny",
+            'humidity': 40,
+            'wind_speed': 3.5
+        }
+
+    # ✅ API call for real cities
     params = {
         'q': city,
         'appid': API_KEY,
@@ -38,5 +49,3 @@ if city:
         st.write(f"**Wind Speed:** {weather['wind_speed']} m/s")
     else:
         st.error("City not found. Please enter a valid city name.")
-       
-
